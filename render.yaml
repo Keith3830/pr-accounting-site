@@ -1,0 +1,16 @@
+services:
+  - type: web
+    runtime: static
+    name: pr-accounting-site
+    buildCommand: python3 src/build.py
+    staticPublishPath: dist
+    domains:
+      - praccountingtristate.com
+      - www.praccountingtristate.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
