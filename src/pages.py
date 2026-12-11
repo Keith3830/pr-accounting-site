@@ -6,6 +6,15 @@ HOME = """<section class="hero">
 <p class="lead">Main office in Burlington, Kentucky, serving Northern Kentucky, Greater Cincinnati (Ohio), and Southeastern Indiana. Federal, state, and city returns, plus bookkeeping in Xero or QuickBooks. Meet in person, virtually, or work with us entirely by phone and email.</p>
 <a class="btn" href="tel:{{PHONE_TEL}}">Call {{PHONE}}</a><a class="btn alt" href="contact.html">Contact us</a><a class="btn alt" href="resources/what-to-bring.html">Free "What to Bring" checklist</a>
 </section>
+<section class="promo" aria-labelledby="promo-heading">
+<h2 id="promo-heading">Early-Bird New Client Tax Special — Through February 15, 2027</h2>
+<p>File early with Keith Daly or one of his associates—degreed accounting expertise serving Northern Kentucky, Greater Cincinnati, and Southeastern Indiana, with e-file included and zero surprise fees.</p>
+<div class="promo-grid">
+<div class="card promo-card"><h3>Simple 1040 — $129 All-In</h3><p class="promo-sub">(e-file included)</p><p>W-2 income, interest, or Social Security with the standard deduction. New clients, first year only.</p></div>
+<div class="card promo-card"><h3>Basic 1040 — $149 All-In</h3><p class="promo-sub">(<s>Regular $359</s> · e-file included)</p><p>Standard individual federal &amp; state return with no special schedules (e.g., no Schedule C, D, or E). New clients, first year only.</p></div>
+</div>
+<p class="promo-note">Offer valid for new clients filing between late January and February 15, 2027. Call <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a> or <a href="contact.html">use our online form</a> to reserve your spot.</p>
+</section>
 <h2>What we do</h2>
 <div class="grid">
 <div class="card"><h3>Individual tax returns</h3><p>W-2 workers, retirees, families, gig workers, and landlords. $359 total for simple returns ($299 plus a $60 e-file fee), including federal and state returns. City or local returns $50 each when required.</p></div>
