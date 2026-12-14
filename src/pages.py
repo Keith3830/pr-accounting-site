@@ -6,23 +6,14 @@ HOME = """<section class="hero">
 <p class="lead">Main office in Burlington, Kentucky, serving Northern Kentucky, Greater Cincinnati (Ohio), and Southeastern Indiana. Federal, state, and city returns, plus bookkeeping in Xero or QuickBooks. Meet in person, virtually, or work with us entirely by phone and email.</p>
 <a class="btn" href="tel:{{PHONE_TEL}}">Call {{PHONE}}</a><a class="btn alt" href="contact.html">Contact us</a><a class="btn alt" href="resources/what-to-bring.html">Free "What to Bring" checklist</a>
 </section>
-<section class="promo" aria-labelledby="promo-heading">
-<h2 id="promo-heading">Early-Bird New Client Tax Special — Through February 15, 2027</h2>
-<p>File early with Keith Daly or one of his associates—degreed accounting expertise serving Northern Kentucky, Greater Cincinnati, and Southeastern Indiana, with e-file included and zero surprise fees.</p>
-<div class="promo-grid">
-<div class="card promo-card"><h3>Simple 1040 — $129 All-In</h3><p class="promo-sub">(e-file included)</p><p>W-2 income, interest, or Social Security with the standard deduction. New clients, first year only.</p></div>
-<div class="card promo-card"><h3>Basic 1040 — $149 All-In</h3><p class="promo-sub">(<s>Regular $359</s> · e-file included)</p><p>Standard individual federal &amp; state return with no special schedules (e.g., no Schedule C, D, or E). New clients, first year only.</p></div>
-</div>
-<p class="promo-note">Offer valid for new clients filing between late January and February 15, 2027. Call <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a> or <a href="contact.html">use our online form</a> to reserve your spot.</p>
-</section>
 <h2>What we do</h2>
 <div class="grid">
 <div class="card"><h3>Individual tax returns</h3><p>W-2 workers, retirees, families, gig workers, and landlords. $359 total for simple returns ($299 plus a $60 e-file fee), including federal and state returns. City or local returns $50 each when required.</p></div>
-<div class="card"><h3>Small business returns</h3><p>Small corporation returns from $499. We work from your books, or from your bank statements if you don't keep books.</p></div>
+<div class="card"><h3>Small business returns</h3><p>Small corporation returns from $599. We work from your books, or from your bank statements if you don't keep books.</p></div>
 <div class="card"><h3>Bookkeeping</h3><p>Monthly or catch-up bookkeeping in Xero or QuickBooks, so tax time is easier.</p></div>
 <div class="card"><h3>Records setup</h3><p>Starting out or starting over? We set up accounting records from scratch.</p></div>
 </div>
-<p><a href="services.html">See services and pricing</a></p>
+<p><a href="services.html">See services and pricing</a>. Looking for a gift or want to prepay? See our <a href="gift-certificate.html">prepaid tax return certificate</a>.</p>
 <h2>How it works</h2>
 <ol><li><strong>Call, email, or use the contact form.</strong> Tell us what you need.</li><li><strong>Share documents securely.</strong> We'll send you a secure Intuit Link portal invite to upload them, or meet in person.</li><li><strong>Review and file.</strong> We go over your return with you before it's filed.</li></ol>
 <h2>Why local matters</h2>
@@ -35,7 +26,7 @@ SERVICES = """<h1>Services and pricing</h1>
 <thead><tr><th scope="col">Service</th><th scope="col">Starting price</th><th scope="col">Notes</th></tr></thead>
 <tbody>
 <tr><td>Individual tax return</td><td>$359 total for a simple return ($299 + $60 e-file fee)</td><td>The $299 base includes your federal and state returns. Local (city, municipal, or occupational) returns are $50 each when required. Schedule C from $50; other business schedules cost extra.</td></tr>
-<tr><td>Small corporation return</td><td>Starting at $499</td><td>Final fee depends on complexity and the condition of your records.</td></tr>
+<tr><td>Small corporation return</td><td>Starting at $599</td><td>Final fee depends on complexity and the condition of your records.</td></tr>
 <tr><td>Bookkeeping (Xero or QuickBooks)</td><td>Quoted</td><td>Monthly, quarterly, or catch-up. No payroll services.</td></tr>
 <tr><td>Returns from bank statements</td><td>Quoted</td><td>For individuals and businesses without formal books.</td></tr>
 <tr><td>Accounting records setup from scratch</td><td>Quoted</td><td>Chart of accounts, bank feeds, and a simple routine.</td></tr>
@@ -55,7 +46,8 @@ SERVICES = """<h1>Services and pricing</h1>
 <ul><li><strong>In person</strong> by appointment at our main office in Burlington, Kentucky.</li><li><strong>Virtually</strong> by video or phone.</li><li><strong>By phone or email</strong>, with documents shared securely through Intuit Link.</li></ul>
 <h2>What we don't do</h2>
 <p>We don't represent clients before the IRS or state tax agencies. If you need representation, we'll suggest you contact a CPA, Enrolled Agent, or attorney.</p>
-<p><a class="btn" href="contact.html">Request a quote</a></p>"""
+<p><a class="btn" href="contact.html">Request a quote</a></p>
+<p class="meta">Prefer to prepay, or give a return as a gift? See the <a href="gift-certificate.html">Prepaid Simple Individual Tax Return Certificate</a>.</p>"""
 
 ABOUT = """<h1>About {{FIRM}}</h1>
 <p>{{FIRM}} is a small tax preparation and bookkeeping business based in Burlington, Kentucky, serving individuals and small businesses across Northern Kentucky, Greater Cincinnati, and Southeastern Indiana. We are {{LEGAL}}.</p>
@@ -72,7 +64,7 @@ CONTACT = """<h1>Contact us</h1>
 <p>Call us at <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a> or email <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>. We offer in-person appointments at our main office in Burlington, Kentucky, virtual meetings, and phone-and-email-only service.</p>
 """ + NOSSN + """
 <form name="contact" method="POST" action="FORM_ACTION_PLACEHOLDER">
-<input type="hidden" name="_subject" value="New website inquiry - PR Accounting LLC">
+<input type="hidden" name="_subject" value="New website inquiry - PR Accounting and Tax">
 <input type="hidden" name="_next" value="https://{{DOMAIN}}/thanks.html">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_template" value="table">
@@ -88,12 +80,13 @@ CONTACT = """<h1>Contact us</h1>
 </form>
 <h2>Prefer your own email app?</h2>
 <p><a class="btn alt" href="mailto:{{EMAIL}}?subject=Inquiry%20from%20website&amp;body=Name%3A%0AInquiry%20type%20(Individual%20return%2C%20Business%20return%2C%20Bookkeeping%2C%20Records%20setup%2C%20Tax%20question%2C%20Other)%3A%0AMessage%3A%0A%0A(Please%20do%20not%20include%20SSNs%20or%20tax%20documents.)">Email us directly</a></p>
+<p class="review-inline">Already a client? If you'd like to share your experience, you can <a href="review.html">leave us a Google review</a>. Thank you.</p>
 <h2>Service area</h2>
 <p>Our main office is in Burlington, Kentucky. We also serve clients across Northern Kentucky, Greater Cincinnati (Ohio), and Southeastern Indiana, with virtual, phone, and email service for clients elsewhere. We do not publish a street address; in-person meetings are by appointment.</p>"""
 
 FAQS = [
 ("What do I need to bring to my tax appointment?","See our <a href=\"resources/what-to-bring.html\">What to Bring checklist</a>. Start with last year's return, photo ID, all W-2s and 1099s, and records of any estimated payments. Please don't email SSNs or tax documents; we'll give you a secure way to share them."),
-("How much does tax preparation cost?","Simple individual returns are $359 total ($299 plus a $60 e-file fee), including federal and state returns. Local (city, municipal, or occupational) returns are $50 each when required. Schedule C starts at $50; other business schedules cost extra. Small corporation returns start at $499. Bookkeeping and bank-statement returns are quoted. See <a href=\"services.html\">Services and pricing</a>. Fees are never based on your refund."),
+("How much does tax preparation cost?","Simple individual returns are $359 total ($299 plus a $60 e-file fee), including federal and state returns. Local (city, municipal, or occupational) returns are $50 each when required. Schedule C starts at $50; other business schedules cost extra. Small corporation returns start at $599. Bookkeeping and bank-statement returns are quoted. See <a href=\"services.html\">Services and pricing</a>. Fees are never based on your refund."),
 ("What credentials do you hold?","Our preparer holds an IRS Preparer Tax Identification Number (PTIN). We are not CPAs, Enrolled Agents, or attorneys, and we are not registered with the Accountancy Board of Ohio."),
 ("Do you prepare Ohio, Cincinnati, RITA, and school district returns?","Yes. We prepare Ohio state (IT 1040), school district (SD 100), and municipal returns, including Cincinnati and RITA returns, along with Kentucky returns."),
 ("Do I have to file a Cincinnati return if my employer withholds city tax?","Often not, if your only income is wages with Cincinnati tax fully withheld, according to the city's FAQs. Other income or a refund claim can change that. See <a href=\"blog/cincinnati-city-income-tax.html\">our city tax guide</a>."),
@@ -104,7 +97,7 @@ FAQS = [
 ("What if I get a letter from the IRS or the state after you file?","Contact us. We'll help you understand the letter and, if it relates to a return we prepared, review it with you. We don't represent clients before tax agencies; if you need representation, we'll suggest you contact a CPA, Enrolled Agent, or attorney."),
 ("Can you help if I haven't filed in several years?","Yes. We can prepare prior-year returns. Generally, you have three years to claim a refund, so it's worth starting soon."),
 ("Can you fix a mistake on a return someone else prepared?","Often, yes, by preparing an amended return. Bring the original return and the documents related to the error."),
-("Do you work with S corporations, partnerships, and LLCs?","Yes. Small corporation returns start at $499, and we also prepare partnership and sole proprietor returns."),
+("Do you work with S corporations, partnerships, and LLCs?","Yes. Small corporation returns start at $599, and we also prepare partnership and sole proprietor returns."),
 ("When are business returns due?","For calendar-year businesses, partnership and S corporation returns are generally due March 15, and C corporation returns April 15. See <a href=\"blog/2027-tax-deadlines.html\">key deadlines</a>."),
 ("Should my LLC elect S corporation status?","It depends on your profit and costs, including payroll. See <a href=\"blog/llc-vs-s-corporation.html\">LLC vs. S corporation</a>, and contact us to look at your numbers."),
 ("Do you offer bookkeeping?","Yes, in Xero or QuickBooks, including catch-up work and setting up records from scratch."),
@@ -189,16 +182,75 @@ ACCESS = """<h1>Accessibility statement</h1>
 <h2>Need help or found a problem?</h2><p>Email <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> and tell us the page and the problem. We'll work with you to provide the information another way, and to fix the issue.</p>
 <p>Last reviewed: December 2026.</p>"""
 
+REVIEW = """<div class="review-page">
+<section class="review-card review-standalone" id="review-link-pending" aria-labelledby="review-heading">
+<p class="review-eyebrow">{{FIRM}}</p>
+<h1 id="review-heading">Thank you for trusting us with your taxes</h1>
+<p>If you worked with {{FIRM}}, we'd be grateful if you'd share a short Google review. Honest reviews from clients like you help local families and small businesses decide who to work with. It only takes a minute, and it's completely optional.</p>
+<p class="review-actions"><a class="btn" id="review-link" href="{{REVIEW_HREF}}"{{REVIEW_ATTRS}}>Leave a Google review{{REVIEW_NEWTAB}}</a></p>
+{{REVIEW_DRAFT_NOTE}}
+<details class="review-hints"><summary>Not sure what to write? (optional)</summary>
+<ul><li>How quickly we responded to your questions</li><li>Whether we explained your return clearly</li><li>How easy it was to share documents and get your return filed</li><li>What working with us was like overall</li></ul>
+<p class="meta">Please leave out Social Security numbers, refund amounts, and other private tax details.</p></details>
+<p class="review-alt">Have a concern or a suggestion? Please <a href="mailto:{{EMAIL}}?subject=Feedback%20for%20PR%20Accounting">email us directly</a> at {{EMAIL}}, or call <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a>. We'd like to hear from you.</p>
+</section>
+</div>"""
+
+CERT = """<h1>Prepaid Simple Individual Tax Return Certificate</h1>
+<p class="lead">A prepaid certificate for one simple individual federal and state return, prepared by {{FIRM}}. Some people buy one for a family member, a student, or a first-time filer, and some buy one for themselves ahead of tax season.</p>
+<aside class="note" id="entity-note"><p><strong>A quick note:</strong> Our LLC reinstatement with the Kentucky Secretary of State is in process. Certificates are sold by L &amp; L Sales and Service LLC, doing business as {{FIRM}}.</p></aside>
+<h2>What the certificate covers</h2>
+<ul><li>One <strong>simple individual return</strong>: federal and state, with e-file included ($299 base fee plus $60 e-file fee).</li>
+<li>Simple means W-2 wages, interest, or Social Security income with the standard deduction, and no special schedules.</li>
+<li>Local (city, municipal, or occupational) returns are $50 each when required, and a Schedule C starts at $50. These are not included and are paid separately if needed.</li>
+<li>Returns with other schedules, multiple states, rental or investment income, or a business may cost more. We will tell you the fee before we begin any work, and you can apply the certificate's value toward it.</li></ul>
+<p>The certificate does not expire. It is prepared by Keith Daly or one of his associates, and no particular refund amount or outcome is promised.</p>
+<section class="order-box" aria-labelledby="order-heading">
+<h2 id="order-heading">Order summary</h2>
+<table class="order-table"><caption class="sr-only">Certificate order summary</caption>
+<thead><tr><th scope="col">Item</th><th scope="col" class="amt">Amount</th></tr></thead>
+<tbody>
+<tr><td>Prepaid Simple Individual Tax Return Certificate</td><td class="amt">${{CERT_PRICE}}</td></tr>
+<tr><td>Processing fee</td><td class="amt">${{CERT_FEE}}</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="amt"><strong>${{CERT_TOTAL}}</strong></td></tr></tfoot></table>
+<p class="meta"><strong>About the processing fee:</strong> A ${{CERT_FEE}} processing fee applies to every certificate purchase, whether you pay by credit card, debit card, or bank transfer (ACH).</p>
+<p class="review-actions"><a class="btn" id="pay-link" href="{{CERT_PAY_HREF}}"{{CERT_PAY_ATTRS}}>Pay securely with QuickBooks</a><a class="btn alt" href="contact.html">Or request an invoice</a></p>
+{{CERT_DRAFT_NOTE}}
+<p class="meta">Payments are handled on a secure QuickBooks payment page. This website never sees or stores your card or bank account numbers. If you would rather not pay online, choose &quot;Or request an invoice&quot; and we will follow up.</p>
+</section>
+<h2>How it works</h2>
+<ol><li><strong>Purchase the certificate</strong> using the button above, or request an invoice. We will email you a receipt and your certificate.</li>
+<li><strong>Contact us when you are ready to file.</strong> The certificate holder reaches out by phone, email, or our contact form.</li>
+<li><strong>Share documents securely.</strong> We will send a secure Intuit Link portal invite, or you can meet with us in person. Please never send documents by email.</li></ol>
+<p class="warn"><strong>Please do not send Social Security numbers, tax documents, or bank details through this page, the contact form, or by email.</strong> We do not ask for them to purchase a certificate.</p>
+<h2>Transfer and refund terms</h2>
+<ul><li><strong>Transfers:</strong> A certificate may be given to or used by another person, such as a family member. Just let us know who will be using it when you contact us.</li>
+<li><strong>Not used:</strong> If a certificate has not been used, you may ask for a refund of the amount paid. The processing fee is returned as well.</li>
+<li><strong>Return outside the certificate's scope:</strong> If the return turns out to need more than a simple individual return, the certificate's value applies toward the fee we quote you, and you pay only the difference. If you decide not to proceed and no work has begun, you may ask for a refund.</li>
+<li><strong>After work has begun:</strong> Once we have started preparing a return, the certificate cannot be refunded for that return.</li>
+<li><strong>No expiration date.</strong> Prices and the scope of a simple return may change for future tax years, so please contact us before the return you want prepared.</li></ul>
+<p>Questions before you buy? Call <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a> or <a href="contact.html">contact us</a>. See also <a href="services.html">services and pricing</a>.</p>"""
+
 PAGES = [
  dict(path="index.html", title="Tax Preparation & Bookkeeping | Northern Kentucky, Cincinnati area", desc="Tax preparation and bookkeeping for individuals and small businesses, based in Burlington, Kentucky, serving Northern Kentucky, Greater Cincinnati, and Southeastern Indiana. Call (859) 534-9693.", body=HOME),
- dict(path="services.html", title="Services & Pricing", desc="Simple individual returns $359 total ($299 + $60 e-file) incl. federal and state; local returns $50 each. Small corporation returns from $499. Bookkeeping in Xero or QuickBooks. Northern Kentucky, Cincinnati area.", body=SERVICES),
+ dict(path="services.html", title="Services & Pricing", desc="Simple individual returns $359 total ($299 + $60 e-file) incl. federal and state; local returns $50 each. Small corporation returns from $599. Bookkeeping in Xero or QuickBooks. Northern Kentucky, Cincinnati area.", body=SERVICES),
+ dict(path="gift-certificate.html", title="Prepaid Tax Return Certificate", desc="Prepaid certificate for one simple individual federal and state tax return, prepared by PR Accounting and Tax in Burlington, Kentucky. No expiration date.", body=CERT),
  dict(path="about.html", title="About", desc="A small tax preparation and bookkeeping business based in Northern Kentucky and Cincinnati. PTIN holder.", body=ABOUT),
  dict(path="contact.html", title="Contact", desc="Email-first contact for tax preparation and bookkeeping in the Northern Kentucky, Cincinnati area.", body=CONTACT),
  dict(path="faq.html", title="FAQ", desc="Answers to common questions about tax preparation, pricing, city tax, and bookkeeping in the Northern Kentucky, Cincinnati area.", body=FAQ, schema=FAQ_SCHEMA),
  dict(path="resources/index.html", title="Free resources", desc="Free tax checklists and guides for Northern Kentucky and Cincinnati-area taxpayers.", body=RES),
  dict(path="resources/what-to-bring.html", title="What to Bring checklist", desc="Free checklist of documents to bring to your tax appointment.", body='<h1>What to Bring: tax appointment checklist</h1><p>For 2026 tax returns. <a class="btn alt noprint" href="what-to-bring-print.html">Printable version</a></p>' + NOSSN + CHECK),
  dict(path="resources/what-to-bring-print.html", raw=True, title="", desc="", body=PRINT),
- dict(path="thanks.html", title="Thank you", desc="Message received.", body='<h1>Thank you</h1><p>We received your message and Keith Daly or one of his associates will reply by email or phone as soon as possible. Please don\'t send SSNs or tax documents by email.</p><p><a href="index.html">Back to home</a></p>'),
+ dict(path="thanks.html", title="Thank you", desc="Message received.", body='''<h1>Thank you</h1><p>We received your message and Keith Daly or one of his associates will reply by email or phone as soon as possible. Please don\'t send SSNs or tax documents by email.</p><p><a href="index.html">Back to home</a></p>
+<section class="review-card" id="review-link-pending" aria-labelledby="review-heading">
+<h2 id="review-heading">Would you share a quick review?</h2>
+<p>If you recently had a return prepared or worked with {{FIRM}}, a short Google review helps other families and small businesses in Northern Kentucky and the Cincinnati area find us. A sentence or two is plenty, and it&#8217;s completely optional.</p>
+<p class="review-actions"><a class="btn" id="review-link" href="{{REVIEW_HREF}}"{{REVIEW_ATTRS}}>Leave a Google review{{REVIEW_NEWTAB}}</a></p>
+{{REVIEW_DRAFT_NOTE}}
+<p class="review-alt">Is there anything we could have done better? Please <a href="mailto:{{EMAIL}}?subject=Feedback%20for%20PR%20Accounting">email us directly</a>. We read every message and appreciate hearing from you.</p>
+</section>'''),
+ dict(path="review.html", title="Leave a Review", desc="Share your experience with PR Accounting and Tax, a tax preparation and bookkeeping business serving Northern Kentucky and the Cincinnati area.", body=REVIEW),
  dict(path="privacy.html", title="Privacy Policy", desc="How we collect, use, and protect your information.", body=PRIVACY),
  dict(path="accessibility.html", title="Accessibility", desc="Our commitment to WCAG 2.1 AA accessibility.", body=ACCESS),
 ]

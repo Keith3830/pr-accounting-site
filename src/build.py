@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Static site builder for PR Accounting LLC. Usage: python3 src/build.py  -> writes ../dist/"""
+"""Static site builder for PR Accounting and Tax. Usage: python3 src/build.py  -> writes ../dist/"""
 import os, re, html, shutil, json, glob
+from decimal import Decimal, ROUND_HALF_UP
 from config import *
 import pages
 
@@ -12,7 +13,35 @@ NAV = [("index.html","Home"),("services.html","Services &amp; Pricing"),("about.
 
 def sub(s):  # config tokens
     return (s.replace("{{EMAIL}}", EMAIL).replace("{{DOMAIN}}", DOMAIN).replace("{{FIRM}}", FIRM)
-             .replace("{{LEGAL}}", LEGAL).replace("{{PHONE_TEL}}", PHONE_TEL).replace("{{PHONE}}", PHONE).replace("{{LOCATION}}", LOCATION).replace("{{FEES_EFFECTIVE}}", FEES_EFFECTIVE).replace("FORM_ACTION_PLACEHOLDER", FORM_ACTION or "/thanks.html"))
+             .replace("{{LEGAL}}", LEGAL).replace("{{PHONE_TEL}}", PHONE_TEL).replace("{{PHONE}}", PHONE).replace("{{LOCATION}}", LOCATION).replace("{{FEES_EFFECTIVE}}", FEES_EFFECTIVE).replace("FORM_ACTION_PLACEHOLDER", FORM_ACTION or "/thanks.html")
+             .replace("{{REVIEW_DRAFT_NOTE}}", REVIEW_DRAFT_NOTE)
+             .replace("{{CERT_PRICE}}", CERT_PRICE_S).replace("{{CERT_FEE_PCT}}", CERT_PCT_S).replace("{{CERT_FEE}}", CERT_FEE_S)
+             .replace("{{CERT_TOTAL}}", CERT_TOTAL_S).replace("{{CERT_PAY_HREF}}", CERT_PAY_HREF).replace("{{CERT_PAY_ATTRS}}", CERT_PAY_ATTRS)
+             .replace("{{CERT_DRAFT_NOTE}}", CERT_DRAFT_NOTE))
+
+# Review prompt: use the configured Google review link once it is real; until then the button stays on the page (#review-link-pending) and a DRAFT note shows.
+REVIEW_PLACEHOLDER = ("[" in GOOGLE_REVIEW_URL) or (not GOOGLE_REVIEW_URL.startswith("http"))
+def _review_setup(depth):
+    if REVIEW_PLACEHOLDER:
+        return "#review-link-pending", ""
+    return html.escape(GOOGLE_REVIEW_URL, quote=True), ' target="_blank" rel="noopener noreferrer"'
+REVIEW_DRAFT_NOTE = ('<p class="meta review-draft"><span class="badge">DRAFT</span> The Google review link is not set yet. '
+                     'Until it is, this button does not go to Google.</p>') if REVIEW_PLACEHOLDER else ""
+
+# Prepaid certificate order summary: amounts are computed here from config (price + CARD_FEE_PCT), rounded half-up to cents.
+_cents = Decimal("0.01")
+_price = Decimal(CERT_PRICE)
+_fee = (_price * Decimal(str(CARD_FEE_PCT)) / Decimal(100)).quantize(_cents, ROUND_HALF_UP)
+CERT_PRICE_S, CERT_FEE_S, CERT_TOTAL_S = f"{_price:,.2f}", f"{_fee:,.2f}", f"{_price + _fee:,.2f}"
+CERT_PCT_S = f"{Decimal(str(CARD_FEE_PCT)).normalize():f}"
+CERT_PAY_PLACEHOLDER = ("[" in QB_CERT_PAYMENT_URL) or (not QB_CERT_PAYMENT_URL.startswith("http"))
+if CERT_PAY_PLACEHOLDER:
+    CERT_PAY_HREF, CERT_PAY_ATTRS = "contact.html", ""
+    CERT_DRAFT_NOTE = ('<p class="meta cert-draft"><span class="badge">DRAFT</span> The QuickBooks payment link is not set yet. '
+                       'Until it is, this button goes to our contact page.</p>')
+else:
+    CERT_PAY_HREF, CERT_PAY_ATTRS = html.escape(QB_CERT_PAYMENT_URL, quote=True), ' target="_blank" rel="noopener noreferrer"'
+    CERT_DRAFT_NOTE = ""
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -68,14 +97,16 @@ def page(path, title, desc, body, schema=None):
   <p><strong>{FIRM}</strong> is {LEGAL}. Main office in {LOCATION} (by appointment; no walk-ins). In person, virtual, phone, and email service. Phone: <a href="tel:{PHONE_TEL}">{PHONE}</a> &middot; Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   <p class="disclaimer"><strong>Disclaimer:</strong> {FIRM} is a tax return preparation and bookkeeping business. We are not a CPA firm, and no one here is a CPA, Enrolled Agent, or attorney. We are not registered with the Accountancy Board of Ohio and are not permitted to practice as a public accounting firm. Our preparer holds an IRS Preparer Tax Identification Number (PTIN). We serve clients in Northern Kentucky, Greater Cincinnati (Ohio), and Southeastern Indiana from our main office in Kentucky. Fees are never based on the size of your refund, and no particular refund amount or outcome is promised. Website content is general information, not tax, legal, or financial advice for your situation.</p>
   <p>Serving Northern Kentucky, Greater Cincinnati &amp; Southeastern Indiana: Burlington, Florence, Union, Hebron, Covington, and Cincinnati. <a href="{pre}areas-served.html">Areas served</a></p>
-  <p><a href="{pre}privacy.html">Privacy Policy</a> &middot; <a href="{pre}accessibility.html">Accessibility</a> &middot; <a href="{pre}contact.html">Contact</a></p>
+  <p><a href="{pre}gift-certificate.html">Prepaid tax return certificate</a> &middot; <a href="{pre}privacy.html">Privacy Policy</a> &middot; <a href="{pre}accessibility.html">Accessibility</a> &middot; <a href="{pre}contact.html">Contact</a></p>
   <p>&copy; 2026 {FIRM}</p>
  </div>
 </footer>
 </body>
 </html>
 """
-    doc = sub(doc)
+    href, attrs = _review_setup(depth)
+    doc = sub(doc).replace("{{REVIEW_HREF}}", href).replace("{{REVIEW_ATTRS}}", attrs)\
+                  .replace("{{REVIEW_NEWTAB}}", ' <span class="sr-only">(opens Google in a new tab)</span>' if attrs else "")
     fp = os.path.join(DIST, path); os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w").write(doc)
 
@@ -95,7 +126,9 @@ def main():
     for p in pages.PAGES:
         if p.get("raw"):
             fp = os.path.join(DIST, p["path"]); os.makedirs(os.path.dirname(fp), exist_ok=True)
-            open(fp, "w").write(sub(p["body"])); continue
+            href, attrs = _review_setup(p["path"].count("/"))
+            open(fp, "w").write(sub(p["body"]).replace("{{REVIEW_HREF}}", href).replace("{{REVIEW_ATTRS}}", attrs)
+                               .replace("{{REVIEW_NEWTAB}}", ' <span class="sr-only">(opens Google in a new tab)</span>' if attrs else "")); continue
         page(p["path"], p["title"], p["desc"], sub(p["body"]), p.get("schema"))
     posts = load_posts()
     items = []
