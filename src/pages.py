@@ -12,6 +12,7 @@ HOME = """<section class="hero">
 <div class="card"><h3>Small business returns</h3><p>Small corporation returns from $599. We work from your books, or from your bank statements if you don't keep books.</p></div>
 <div class="card"><h3>Bookkeeping</h3><p>Monthly or catch-up bookkeeping in Xero or QuickBooks, so tax time is easier.</p></div>
 <div class="card"><h3>Records setup</h3><p>Starting out or starting over? We set up accounting records from scratch.</p></div>
+<div class="card"><h3>Prior-year &amp; back tax returns</h3><p>Behind on filing? We prepare prior-year and back tax returns, including 2023, 2024, and earlier years, so you can catch up on unfiled returns. <a href="services.html#prior-year">Learn more</a>.</p></div>
 </div>
 <p><a href="services.html">See services and pricing</a>. Looking for a gift or want to prepay? See our <a href="gift-certificate.html">prepaid tax return certificate</a>.</p>
 <h2>How it works</h2>
@@ -34,6 +35,8 @@ SERVICES = """<h1>Services and pricing</h1>
 <p>What can change your fee: multiple states or cities, self-employment or rental schedules, the number of forms, and the condition of your records. Fees are never based on the size of your refund.</p>
 <h2>Individual tax returns</h2>
 <p>For W-2 employees, retirees, families, students, gig and 1099 workers, landlords, and people who moved between states. We prepare federal, Kentucky, Ohio, Ohio school district, and city returns where required.</p>
+<h2 id="prior-year">Prior-Year &amp; Back Tax Returns</h2>
+<p>If you haven't filed for an earlier tax year, such as 2023, 2024, or an earlier year, PR Accounting and Tax can help you catch up. We prepare prior-year and back tax returns, including federal, Kentucky, Ohio, and local returns, for individuals and small businesses. To get started, call <a href="tel:{{PHONE_TEL}}">{{PHONE}}</a> or <a href="contact.html">use our contact page</a>, and we'll explain what documents are needed and give you a quote before we begin.</p>
 <h2>Small business and corporation returns</h2>
 <p>S corporations, C corporations, partnerships and multi-member LLCs, and sole proprietors. We can prepare the owner's personal return too, so the numbers line up.</p>
 <h2>Bookkeeping</h2>
@@ -95,6 +98,7 @@ FAQS = [
 ("How do you keep my information secure?","We follow a written information security plan and use multi-factor authentication. We never ask for SSNs by email or text. See <a href=\"blog/protecting-documents-scams.html\">how we protect your documents</a>."),
 ("How long will my refund take?","The IRS says most e-filed refunds are issued in less than 21 days, but some take longer. We can't promise a refund amount or date. Track your federal refund at IRS.gov with \"Where's My Refund?\""),
 ("What if I get a letter from the IRS or the state after you file?","Contact us. We'll help you understand the letter and, if it relates to a return we prepared, review it with you. We don't represent clients before tax agencies; if you need representation, we'll suggest you contact a CPA, Enrolled Agent, or attorney."),
+("Can you file my back taxes or prior-year returns?","Yes. We prepare prior-year and back tax returns, including 2023, 2024, and earlier years, so you can catch up on years you haven't filed. This includes federal, Kentucky, Ohio, and local returns for earlier years. Call <a href=\"tel:{{PHONE_TEL}}\">{{PHONE}}</a> or <a href=\"contact.html\">contact us</a> to get started."),
 ("Can you help if I haven't filed in several years?","Yes. We can prepare prior-year returns. Generally, you have three years to claim a refund, so it's worth starting soon."),
 ("Can you fix a mistake on a return someone else prepared?","Often, yes, by preparing an amended return. Bring the original return and the documents related to the error."),
 ("Do you work with S corporations, partnerships, and LLCs?","Yes. Small corporation returns start at $599, and we also prepare partnership and sole proprietor returns."),

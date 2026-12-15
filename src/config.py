@@ -15,7 +15,7 @@ FEES_EFFECTIVE = "December 11, 2026"
 # (format: https://g.page/r/<GOOGLE_REVIEW_ID>/review). While the value still contains "[",
 # the review buttons point to the site's own /review.html page instead, so no link is broken,
 # and a small DRAFT note appears under the buttons.
-GOOGLE_REVIEW_URL = "https://g.page/r/[GOOGLE_REVIEW_ID]/review"  # [DRAFT] placeholder
+GOOGLE_REVIEW_URL = "https://g.page/r/CUfp-2yMLsylEBM/review"  # Real Google review link (set Dec 14, 2026)
 
 # ===== Prepaid tax-return certificate (gift-certificate.html) =====
 CERT_PRICE = "359.00"      # $299 base + $60 e-file fee; fee/total amounts are computed in build.py
